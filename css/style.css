@@ -1,0 +1,1155 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+/* variables */
+:root {
+    --clr-brand: #0077b6;
+    --clr-accent: #00b4d8;
+    --clr-secondary: #90e0ef;
+    --clr-soft: #caf0f8;
+    --clr-neutral: #eaf8fb;
+
+    --clr-bg-base: #ffffff;
+    --clr-bg-muted: #f2f8fa;
+    --clr-bg-subtle: #e0f4f8;
+
+    --clr-text-base: #1b1b1b;
+    --clr-text-muted: #5a6a75;
+    --clr-text-inverse: #ffffff;
+
+    --clr-border: #cfdce3;
+    --clr-surface: #ffffff;
+    --clr-surface-hover: #f3faff;
+
+    --clr-success: #4caf50;
+    --clr-warning: #ffb74d;
+    --clr-error: #e57373;
+    --clr-info: #29b6f6;
+}
+
+/* ---CSS reset--- */
+* {
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: all ease .2s;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10rem;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--clr-accent);
+    border-radius: 1rem;
+}
+
+.clr-txt {
+    color: var(--clr-accent);
+}
+
+/* ========== Center Section Heading ========= */
+.cntr-sect-header {
+    width: 100%;
+    padding: 1rem 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cntr-sect-title {
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    text-align: center;
+}
+
+.cntr-subheading {
+    font-size: clamp(0.9rem, 1.2vw, 0.9rem);
+    width: 70%;
+    line-height: 1.2;
+    color: var(--clr-text-muted);
+    text-align: center;
+}
+
+.text-body {
+    width: 90%;
+    text-align: justify;
+    color: var(--clr-text-muted);
+}
+
+/* ========== Left Section Heading ========= */
+.left-sect-header {
+    width: 100%;
+    padding: 1rem 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.left-sect-title {
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    text-align: left;
+}
+
+.left-subheading {
+    font-size: clamp(0.9rem, 1.2vw, 0.9rem);
+    width: 70%;
+    line-height: 1.2;
+    color: var(--clr-text-muted);
+    text-align: left;
+}
+
+
+/* Tag or Label (small highlight text, often above title) */
+.tag {
+    display: inline-block;
+    background: var(--clr-soft);
+    color: var(--clr-accent);
+    font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 1rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Text alignment utilities */
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* ================================================= */
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* ----- Primary Button ----- */
+.btn-primary {
+    background-color: var(--clr-brand);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-accent);
+    box-shadow: 0 4px 10px rgba(0, 119, 182, 0.3);
+}
+
+/* ----- Secondary Button ----- */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--clr-brand);
+    border: 2px solid var(--clr-brand);
+}
+
+.btn-secondary:hover {
+    background-color: var(--clr-brand);
+    color: white;
+}
+
+/* ----- Soft Button - light background ----- */
+.btn-soft {
+    background-color: var(--clr-soft);
+    color: var(--clr-brand);
+    border: 1px solid var(--clr-border);
+}
+
+.btn-soft:hover {
+    background-color: var(--clr-secondary);
+}
+
+/* ----- Button Sizes ----- */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* ----- Rounded Button Option ----- */
+.btn-rounded {
+    border-radius: 50px;
+}
+
+
+
+/* ================================================= */
+/* NAVBAR */
+.main-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 5rem;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, .1);
+    background: var(--clr-surface);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.hosp-logo {
+    width: 120px;
+    height: auto;
+}
+
+.mob-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+#hamburger {
+    display: none;
+}
+
+.navbar-field {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--clr-text-base);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.5rem;
+}
+
+.nav-link:hover {
+    color: var(--clr-brand);
+    background-color: var(--clr-soft);
+}
+
+#contact-btn {
+    background-color: var(--clr-accent);
+    color: var(--clr-text-inverse);
+    padding: 0.6rem 1.2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--clr-accent);
+    margin-left: .5rem;
+}
+
+#contact-btn:hover {
+    background-color: transparent;
+    color: var(--clr-accent);
+    border: 1px solid var(--clr-accent);
+}
+
+/* ================================================= */
+/* BANNER */
+.banner-section {
+    width: 100%;
+    background-color: var(--clr-neutral);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 2rem 0;
+}
+
+.banner-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.banner-content h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.banner-content p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--clr-text-muted);
+}
+
+.banner-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btns-field {
+    padding: 1rem 0 0 0;
+}
+
+.banner-img img {
+    width: 450px;
+}
+
+/* ================================================= */
+/* ABOUT */
+
+.about-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 6rem;
+}
+
+.about-img {
+    flex: 1 1 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-img img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+.about-content {
+    flex: 1 1 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+}
+
+.about-content .section-header {
+    padding: 0;
+}
+
+.about-content .btns-field {
+    padding: 1rem 0 0 0;
+}
+
+/* ====================================================== */
+/* SERVICES */
+.services-section {
+    padding: 1rem 6rem;
+    background-color: var(--clr-bg-base);
+}
+
+/* Grid layout */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+/* Service Card */
+.service-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 1rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 18px rgba(0, 183, 255, 0.2);
+}
+
+/* Service Icon */
+.service-icon {
+    width: 70px;
+    height: 70px;
+    background-color: var(--clr-soft);
+    color: var(--clr-brand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 1rem;
+}
+
+/* Title */
+.service-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--clr-text-base);
+    margin-bottom: 0.6rem;
+}
+
+/* Description */
+.service-card p {
+    font-size: 0.95rem;
+    color: var(--clr-text-muted);
+    line-height: 1.6;
+}
+
+/* ====================================================== */
+/* DOCTORS SECTION */
+.doctors-section {
+    padding: 1rem 6rem;
+}
+
+/* Grid layout */
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+/* Doctor Card */
+.doctor-card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(0, 183, 255, 0.2);
+}
+
+/* Doctor Image */
+.doctor-img {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.doctor-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.doctor-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Doctor Info */
+.doctor-card .doctor-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    gap: .5rem;
+}
+
+.doctor-card .doctor-info h3 {
+    font-size: 1.2rem;
+    color: var(--clr-text-base);
+    font-weight: 600;
+}
+
+.doctor-card .speciality {
+    color: var(--clr-brand);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+/* Social Icons */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    text-decoration: none;
+    background-color: var(--clr-soft);
+    color: var(--clr-brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--clr-brand);
+    color: #fff;
+}
+
+/* ====================================================== */
+/* APPOINTMENTS SECTION */
+
+
+.appointment-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 3rem 5rem;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+        url('./../images/appointment-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Form side */
+.appointment-form {
+    flex: 1 1 500px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.2rem;
+}
+
+/* Form fields */
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--clr-text-inverse);
+    font-size: 0.95rem;
+}
+
+.appointment-form input::placeholder,
+.appointment-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.appointment-form input:focus,
+.appointment-form select:focus,
+.appointment-form textarea:focus {
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.3);
+    outline: none;
+}
+
+/* Custom Dropdown */
+.appointment-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: rgba(255, 255, 255, 0.1) url("data:image/svg+xml;utf8,<svg fill='%23ffffff' height='14' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M2 4l5 5 5-5z'/></svg>") no-repeat right 1rem center;
+    background-size: 12px;
+    color: var(--clr-text-inverse);
+    padding-right: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.appointment-form select:focus {
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.25);
+    outline: none;
+}
+
+.appointment-form option {
+    color: var(--clr-text-base);
+}
+
+.appointment-form .full-width {
+    grid-column: 1 / -1;
+}
+
+/* Submit button */
+.form-btn {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Image side */
+.appointment-img {
+    flex: 1 1 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.appointment-img img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+}
+
+/* ====================================================== */
+/* PATIENTS SECTION */
+
+.patients-section {
+    padding: 2rem 2rem;
+}
+
+.patients-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    background: var(--clr-surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+/* Table Styles */
+.patients-table {
+    width: 100%;
+    border-collapse: collapse;
+    /* min-width: 700px; */
+}
+
+.patients-table thead {
+    background: var(--clr-accent);
+    color: var(--clr-text-inverse);
+}
+
+.patients-table th,
+.patients-table td {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
+}
+
+.patients-table th {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.patients-table tbody tr {
+    border-bottom: 1px solid var(--clr-border);
+    transition: background 0.2s ease;
+}
+
+.patients-table tbody tr:hover {
+    background: var(--clr-bg-subtle);
+}
+
+/* Status Badges */
+.status {
+    padding: 0.35rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--clr-text-inverse);
+    text-transform: capitalize;
+}
+
+.status-stable {
+    background: var(--clr-success);
+}
+
+.status-critical {
+    background: var(--clr-error);
+}
+
+.status-under-treatment {
+    background: var(--clr-warning);
+    color: #333;
+}
+
+.status-recovered {
+    background: var(--clr-brand);
+}
+
+
+/* ====================================================== */
+/* CONTACT SECTION */
+
+.contact-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: auto;
+    padding-bottom: 2rem;
+}
+
+/* Contact Info */
+.contact-info {
+    flex: 1 1 350px;
+    background: var(--clr-surface);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-item .icon-wrapper {
+    background-color: var(--clr-neutral);
+    color: var(--clr-brand);
+    padding: .8rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-item i {
+    font-size: 1.2rem;
+}
+
+.info-item h4 {
+    color: var(--clr-brand);
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.info-item p {
+    color: var(--clr-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Google Map */
+.contact-map {
+    flex: 1 1 500px;
+    height: 350px;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ====================================================== */
+/* Footer */
+
+/* ====================================================== */
+/* FOOTER SECTION */
+
+.footer-section {
+    background: var(--clr-brand-dark, #0c1b2a);
+    color: var(--clr-text-inverse);
+    padding: 4rem 2rem 2rem;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Footer Columns */
+.footer-col {
+    flex: 1 1 300px;
+    min-width: 250px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--clr-accent);
+    margin-bottom: 1rem;
+}
+
+.footer-col h4 {
+    color: var(--clr-accent);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.footer-col p {
+    font-size: 0.95rem;
+    color: var(--clr-text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* Footer Links */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--clr-text-inverse);
+}
+
+.footer-col ul li i {
+    color: var(--clr-accent);
+}
+
+.footer-col ul li a {
+    color: var(--clr-text-inverse);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: var(--clr-accent);
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.social-icons a {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid var(--clr-accent);
+    border-radius: 50%;
+    color: var(--clr-accent);
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: var(--clr-accent);
+    color: var(--clr-text-inverse);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding-top: 1rem;
+    margin-top: 2rem;
+}
+
+.footer-bottom p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+
+
+/* ====================================================== */
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 1120px) {
+    .main-header-container {
+        padding: 1rem 2rem;
+    }
+}
+
+@media(max-width: 984px) {
+    .hosp-logo {
+        width: 80px;
+    }
+
+    .nav-link {
+        font-size: .9rem;
+    }
+
+    .doctors-section {
+        padding: 1rem 6rem;
+    }
+
+    .appointment-container {
+        padding: 2rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .appointment-form {
+        backdrop-filter: blur(6px);
+    }
+
+    .appointment-img img {
+        max-width: 400px;
+    }
+}
+
+@media(max-width: 850px) {
+
+    .btn {
+        width: 100%;
+        padding: 0.7rem 1.2rem;
+        font-size: .9rem;
+        text-align: center;
+    }
+
+    .cntr-sect-header {
+        padding: 1rem;
+    }
+
+    .cntr-subheading {
+        width: 100%;
+    }
+
+    .left-sect-header {
+        padding: 1rem;
+    }
+
+    .left-subheading {
+        width: 100%;
+    }
+
+    .left-subheading {
+        width: 100%;
+    }
+
+    .text-body {
+        font-size: 0.95rem;
+        text-align: left;
+    }
+
+
+    /* Main Header */
+    .main-header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0rem 1rem;
+        position: relative;
+    }
+
+    /* Mobile top bar */
+    .mob-nav {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+    }
+
+    /* Hamburger icon */
+    #hamburger {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--clr-brand);
+        cursor: pointer;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+    }
+
+    #hamburger:hover {
+        background: var(--clr-soft);
+    }
+
+    /* Hide navbar by default on mobile */
+    #navbar {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--clr-surface);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        padding: 1rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 100;
+    }
+
+    /* When active */
+    #navbar.active {
+        display: flex;
+        animation: slideDown 0.3s ease forwards;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        text-align: left;
+        border-radius: 8px;
+        color: var(--clr-text-base);
+        font-size: 1rem;
+    }
+
+    .nav-link:hover {
+        background: var(--clr-neutral);
+        color: var(--clr-brand);
+    }
+
+    #contact-btn {
+        text-align: center;
+        margin-top: 0.5rem;
+    }
+
+    /* ================================================= */
+    /* BANNER */
+    .banner-img {
+        order: 1;
+    }
+
+    .banner-content {
+        align-items: center;
+        text-align: center;
+        order: 2;
+    }
+
+    .banner-content h1 {
+        text-align: center;
+    }
+
+    /* ================================================= */
+    /* ABOUT */
+    .about-section {
+        padding: 2rem;
+    }
+
+    /* ================================================= */
+    /* SERVICES */
+    .services-section {
+        padding: 2rem;
+    }
+
+    /* ================================================= */
+    /* DOCTORS */
+
+    .doctors-section {
+        padding: 2rem;
+    }
+
+    .doctors-section .doctor-img {
+        height: 240px;
+    }
+
+    .doctors-section .doctor-info h3 {
+        font-size: 1.1rem;
+    }
+
+    .doctors-section .speciality {
+        font-size: 0.9rem;
+    }
+
+    /* ================================================= */
+    /* Appointment */
+    .appointment-form {
+        padding: 1.5rem;
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .appointment-container {
+        padding: 4rem;
+    }
+
+    .appointment-img {
+        display: none;
+    }
+
+    /* ================================================= */
+    /* Patients */
+
+    .patients-table th,
+    .patients-table td {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .patients-container {
+        margin: 1.5rem auto;
+        border-radius: 8px;
+    }
+
+    /* ================================================= */
+    /* Contact */
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-info,
+    .contact-map {
+        width: 100%;
+    }
+
+    .contact-map {
+        height: 300px;
+    }
+
+    /* ================================================= */
+    /* footer */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+/* Extra Small Phones (below 480px) */
+@media (max-width: 480px) {
+
+    .section-title {
+        font-size: 1.7rem;
+    }
+
+    .subheading {
+        font-size: 1rem;
+    }
+
+    .tag {
+        font-size: 0.75rem;
+    }
+
+    .appointment-container {
+        padding: 1rem;
+    }
+}
